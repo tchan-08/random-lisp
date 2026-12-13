@@ -4,11 +4,22 @@
 
 (defvar preset-store "~/emacs-presets" "Directory location to store presets")
 
+(defun preset-info ()
+  (interactive)
+  (let ((n_files (length (directory-files preset-store))))
+    (if (>= n_files 2)
+      (message
+       "Store directory: %s | %d preset(s) loaded" preset-store (- n_files 2))
+      (message
+       "Store directory: %s | 0 preset(s) loaded" preset-store)
+        )
+  ))
+
 (defun preset-change-store (store)
   "Set the preset store directory to the input"
   (interactive "DSelect new preset directory: ") ;;prompt user for new preset store
   (setq preset-store store)
-  (message "New directory /%s assigned for presets!" store)
+  (message "New directory %s assigned for presets!" store)
   )
 
 (defun preset ()
