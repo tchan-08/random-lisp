@@ -16,7 +16,7 @@
   (interactive)
   (let* ((file_name (buffer-name)) ;;retrieve the full file name
          (file_type (file-name-extension file_name)) ;;retrieve the file extension e.g. "el"
-         (regex (concat "\\." file_type "$"))) ;;get the regex for the lookup
+         (regex (concat "\\." (regexp-quote file_type) "$"))) ;;get the regex for the lookup
     (let ((files (directory-files-recursively preset-store regex)))
       (cond
        ((= 0 (length files))
