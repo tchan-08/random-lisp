@@ -5,11 +5,12 @@
 (defvar preset-store "~/emacs-presets" "Directory location to store presets")
 
 (defun preset-info ()
+  "Reveals information about the current preset directory, and the number of presets loaded"
   (interactive)
   (let ((n_files (length (directory-files preset-store))))
     (if (>= n_files 2)
       (message
-       "Store directory: %s | %d preset(s) loaded" preset-store (- n_files 2))
+       "Store directory: %s | %d preset(s) loaded" preset-store (- n_files 2)) ;;directory-files counts the . and .. as well, so we need to account for that
       (message
        "Store directory: %s | 0 preset(s) loaded" preset-store)
         )
