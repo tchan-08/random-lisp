@@ -26,21 +26,27 @@
 (defun preset ()
   "This function allows you to insert preset code into a current buffer depending on the file type, with presetsstored at the passed in directory"
   (interactive)
-  (let* ((file_name (buffer-name)) ;;retrieve the full file name
-         (file_type (file-name-extension file_name)) ;;retrieve the file extension e.g. "el"
-         (regex (concat "\\." (regexp-quote file_type) "$"))) ;;get the regex for the lookup
-    (let ((files (directory-files-recursively preset-store regex)))
-      (cond
-       ((= 0 (length files))
-        (user-error
-         (format "Error: No .%s files detected in /%s" file_type preset-store)))
-       ((/= 1 (length files))
-        (user-error
-         (format "Error: Multiple .%s files detected in /%s" file_type preset-store))
-       ))
-      (erase-buffer) ;;remove all the old stuff in the file
-      (insert-file-contents (car files)) ;;copy and paste the preset into current buffer
-      (message "Success: Preset of type .%s inserted into %s!" file_type file_name)
+  (if (y-or-n-p "This will clear the current buffer. Continue?")
+      (let* ((file_name (buffer-name)) ;;retrieve the full file name
+             (file_type (file-name-extension file_name)) ;;retrieve the file extension e.g. "el"
+             (regex (concat "\\." (regexp-quote file_type) "$"))) ;;get the regex for the lookup
+        (let ((files (directory-files-recursively preset-store regex)))
+          (cond
+           ((= 0 (length files))
+            (user-error
+             (format "Error: No .%s files detected in /%s" file_type preset-store)))
+           ((> (length files) 1)
+            (let ((choice (completing-read
+                           (format "Multiple presets of type .%s detected, select one: " file_type)
+                           files)))
+              (setq files (list choice))
+              )
+            ))
+          (erase-buffer) ;;remove all the old stuff in the file
+          (insert-file-contents (car files)) ;;copy and paste the preset into current buffer
+          (message "Success: Preset of type .%s inserted into %s!" file_type file_name)
+          )
+        )
+    (message "Preset cancelled.")
       )
-    )
   )
