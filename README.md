@@ -9,3 +9,4 @@
 - Create some file, e.g. ```test.c```, then call ```M-X preset RET```. **WARNING: This will erase your current buffer**
 - **WARNING: This will probably be buggy asf, I will fix any bugs later**
 - You can call ```M-X preset-info RET``` to get some info about your presets, i.e. your current preset directory, and the number of presets loaded.
+- **REQUIRES ```savehist.el```**
